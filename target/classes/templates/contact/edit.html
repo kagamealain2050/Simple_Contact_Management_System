@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Contact</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h2>Edit Contact</h2>
+    <form method="post" th:action="@{/contact/update}" th:object="${contact}">
+        <input type="hidden" th:field="*{id}"/>
+        <div>
+            <label>Name:</label>
+            <input type="text" th:field="*{name}" required/>
+        </div>
+        <div>
+            <label>Phone:</label>
+            <input type="text" th:field="*{phone}" required/>
+        </div>
+        <div>
+            <label>Network:</label>
+            <select th:field="*{network.id}">
+              <option th:each="n : ${networks}" 
+                th:value="${n.id}" 
+                th:text="${n.netname}">
+              </option>
+            </select>
+        </div>
+        <button type="submit">Update Contact</button>
+    </form>
+    <br/>
+    <a href="/contact/list">Back to List</a>
+</body>
+</html>
